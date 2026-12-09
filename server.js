@@ -205,7 +205,8 @@ app.post("/pagos", user, async (req, res) => {
             throw error(503, "Configura STRIPE_PUBLISHABLE_KEY con una clave de prueba.");
         }
         const intent = await stripeClient().paymentIntents.create({
-            amount: cents, currency: "mxn", payment_method_types: ["card"],
+            amount: cents, currency: "mxn",
+automatic_payment_methods: { enabled: true, allow_redirects: "never" },
             description: concepto, metadata: { usuario_id: req.user.id },
         }, { idempotencyKey: `${req.user.id}-${solicitud}` });
         id = intent.id;
